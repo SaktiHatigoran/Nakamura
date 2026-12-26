@@ -1,0 +1,15 @@
+# Blueprint Render (Jalur A — gratis). Dibaca otomatis oleh Render saat
+# repo GitHub dipilih lewat menu "New → Blueprint".
+services:
+  - type: web
+    name: nakamura-chess-academy
+    runtime: python
+    plan: free
+    buildCommand: pip install -r requirements.txt
+    startCommand: python3 server.py
+    healthCheckPath: /
+    envVars:
+      # Diisi manual di dashboard Render (Environment) — jangan tulis
+      # password asli di file ini.
+      - key: ADMIN_PASSWORD
+        sync: false

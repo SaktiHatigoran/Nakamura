@@ -1,0 +1,378 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Dashboard Admin — Nakamura Chess Academy</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --deep:#0E2A21; --green:#14532D; --green2:#177245; --gold:#C9A227; --gold2:#E9CE8C;
+  --bg:#F4F6F3; --line:#DFE7DF; --muted:#5C6E63; --text:#17251E; --red:#B91C1C;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+[hidden]{display:none!important}
+body{font-family:'Plus Jakarta Sans',system-ui,-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif;background:var(--bg);color:var(--text)}
+h1,h2{font-family:'Fraunces',Georgia,'Times New Roman',serif;color:var(--deep)}
+/* Header */
+.adm-top{position:sticky;top:0;z-index:10;background:rgba(255,255,255,.94);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.adm-top-in{max-width:1040px;margin:0 auto;padding:14px 20px;display:flex;align-items:center;justify-content:space-between;gap:14px}
+.adm-brand{display:flex;align-items:center;gap:12px}
+.adm-mark{width:42px;height:42px;background:var(--deep);color:var(--gold);border-radius:10px;display:grid;place-items:center;font-size:24px;flex-shrink:0}
+.adm-brand b{font-family:'Fraunces',Georgia,serif;font-size:19px;color:var(--deep);display:block;line-height:1.1}
+.adm-brand small{display:block;font-size:10px;letter-spacing:.2em;color:#A07C1B;font-weight:700;margin-top:2px}
+.adm-back{text-decoration:none;background:#fff;border:1.5px solid #C9D6CC;color:var(--deep);border-radius:10px;padding:9px 15px;font-weight:700;font-size:13px;transition:.2s;white-space:nowrap}
+.adm-back:hover{border-color:var(--deep)}
+/* Layout & kartu */
+.adm-wrap{max-width:1040px;margin:0 auto;padding:28px 20px 60px}
+.adm-card{background:#fff;border:1px solid var(--line);border-radius:16px;padding:24px;box-shadow:0 10px 30px rgba(14,42,33,.06);margin-bottom:20px}
+.adm-card h2{font-size:22px;margin-bottom:16px}
+.adm-login{max-width:420px;margin:44px auto 0}
+.adm-login h1{font-size:26px;margin-bottom:8px}
+.adm-login p{color:var(--muted);font-size:14px;line-height:1.55;margin-bottom:16px}
+/* Formulir */
+.adm-lab{display:block;font-size:11.5px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin:14px 0 7px}
+.adm-input{width:100%;border:1.5px solid #CBD5CE;border-radius:10px;padding:12px;font:inherit;font-size:14px;background:#fff}
+.adm-input:focus{outline:none;border-color:var(--green2);box-shadow:0 0 0 3px rgba(23,114,69,.14)}
+.adm-err{color:var(--red);font-size:13px;font-weight:700;min-height:19px;margin:8px 0 4px}
+.adm-drop{border:2px dashed #B9CBC0;background:#F7FAF7;border-radius:14px;padding:26px 16px;text-align:center;font-weight:700;color:var(--deep);cursor:pointer;transition:.2s;font-size:15px}
+.adm-drop small{display:block;color:var(--muted);font-weight:600;font-size:12.5px;margin-top:4px}
+.adm-drop.over{border-color:var(--gold);background:#FBF6E9}
+.adm-prevrow{display:flex;flex-wrap:wrap;gap:10px;margin-top:12px}
+.adm-prev{position:relative;width:88px;height:66px;border-radius:10px;overflow:hidden;border:1px solid var(--line);background:#0E2A21}
+.adm-prev img{width:100%;height:100%;object-fit:cover;display:block}
+.adm-prev button{position:absolute;top:4px;right:4px;width:22px;height:22px;border-radius:50%;background:rgba(185,28,28,.93);color:#fff;border:1px solid rgba(255,255,255,.6);font-size:11px;cursor:pointer;line-height:1}
+.adm-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}
+.adm-btn{font-family:inherit;border-radius:10px;padding:12px 20px;font-size:14px;font-weight:700;cursor:pointer;transition:.2s;border:1.5px solid transparent}
+.adm-btn-primary{background:var(--green);color:#fff;box-shadow:0 8px 20px rgba(14,42,33,.18)}
+.adm-btn-primary:hover:not(:disabled){background:var(--deep)}
+.adm-btn-primary:disabled{opacity:.45;cursor:not-allowed}
+.adm-btn-ghost{background:#fff;border-color:#C9D6CC;color:var(--deep)}
+.adm-btn-ghost:hover{border-color:var(--deep)}
+.adm-actions .adm-btn-primary{flex:1;min-width:200px}
+.adm-msg{font-size:13.5px;font-weight:700;min-height:20px;margin-top:12px}
+.adm-msg.ok{color:var(--green2)}
+.adm-msg.err{color:var(--red)}
+.adm-note{font-size:12.5px;color:#7A8B7F;line-height:1.6;margin-top:12px}
+.adm-note code{background:#EEF3EE;border:1px solid var(--line);border-radius:5px;padding:1px 6px;font-size:11.5px}
+/* Statistik */
+.adm-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-bottom:20px}
+.adm-stat{background:#fff;border:1px solid var(--line);border-radius:16px;padding:20px;text-align:center;box-shadow:0 8px 24px rgba(14,42,33,.05)}
+.adm-stat b{font-family:'Fraunces',Georgia,serif;font-size:30px;color:var(--deep);display:block}
+.adm-stat span{font-size:11px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+/* Grid foto */
+.adm-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(215px,1fr));gap:16px}
+.adm-photo{position:relative;border:1px solid var(--line);border-radius:14px;overflow:hidden;background:#fff;margin:0}
+.adm-photo img{width:100%;height:150px;object-fit:cover;display:block}
+.adm-photo figcaption{padding:11px 13px 13px}
+.adm-photo figcaption b{font-family:'Fraunces',Georgia,serif;font-size:15.5px;color:var(--deep);display:block;line-height:1.3}
+.adm-photo figcaption small{color:var(--muted);font-size:12px;font-weight:600;display:block;margin-top:2px;line-height:1.45}
+.adm-date{display:block;font-size:11px;color:#93A695;margin-top:6px;font-weight:700}
+.adm-del{position:absolute;top:8px;right:8px;background:rgba(185,28,28,.93);color:#fff;border:1px solid rgba(255,255,255,.55);border-radius:999px;padding:5px 11px;font-size:11.5px;font-weight:700;cursor:pointer;font-family:inherit;transition:.2s}
+.adm-del:hover{background:#991B1B}
+.adm-empty{border:1.5px dashed #B9CBC0;border-radius:14px;padding:28px 16px;text-align:center;color:var(--muted);font-weight:600;font-size:14px;background:#F7FAF7}
+@media(max-width:640px){
+  .adm-stats{grid-template-columns:1fr}
+  .adm-brand b{font-size:16px}
+  .adm-back{padding:8px 11px;font-size:12px}
+}
+
+/* ===== UBAH TULISAN WEB ===== */
+.adm-tgroup{font-family:'Fraunces',Georgia,serif;font-size:17px;color:var(--deep);margin:22px 0 10px;padding-top:18px;border-top:1px solid var(--line)}
+.adm-tgroup:first-child{border-top:none;padding-top:0;margin-top:2px}
+.adm-tfield{margin-bottom:16px}
+.adm-tfield .adm-lab{display:flex;align-items:center;gap:8px}
+.adm-tbadge{background:#177245;color:#fff;font-size:10px;font-weight:800;letter-spacing:.06em;padding:2px 9px;border-radius:999px;text-transform:uppercase}
+.adm-tbadge.off{background:#E8EFE8;color:#5C6E63}
+.adm-tarea{width:100%;border:1.5px solid #CBD5CE;border-radius:10px;padding:11px 12px;font:inherit;font-size:14px;line-height:1.55;background:#fff;resize:vertical}
+.adm-tarea:focus{outline:none;border-color:var(--green2);box-shadow:0 0 0 3px rgba(23,114,69,.14)}
+.adm-trow{display:flex;justify-content:flex-end;margin-top:5px}
+.adm-treset{background:none;border:none;color:#A07C1B;font-weight:700;font-size:12px;cursor:pointer;font-family:inherit;padding:2px 4px}
+.adm-treset:hover{text-decoration:underline}
+@media(max-width:768px){.adm-input,.adm-tarea{font-size:16px}}
+</style>
+</head>
+<body>
+
+<header class="adm-top">
+  <div class="adm-top-in">
+    <div class="adm-brand">
+      <span class="adm-mark">♞</span>
+      <div><b>Nakamura Chess Academy</b><small>DASHBOARD ADMIN — GALERI</small></div>
+    </div>
+    <a class="adm-back" href="/">← Kembali ke Situs</a>
+  </div>
+</header>
+
+<main class="adm-wrap">
+
+  <!-- LOGIN -->
+  <section id="loginCard" class="adm-card adm-login">
+    <h1>🔐 Login Admin</h1>
+    <p>Masuk untuk mengunggah dan mengelola foto kegiatan. Halaman ini khusus admin — pengunjung hanya bisa melihat galeri.</p>
+    <label class="adm-lab" for="pw">Kata Sandi Admin</label>
+    <input type="password" id="pw" class="adm-input" placeholder="Masukkan kata sandi" autocomplete="current-password" onkeydown="if(event.key==='Enter')admLogin()">
+    <div class="adm-err" id="loginErr"></div>
+    <button type="button" class="adm-btn adm-btn-primary" style="width:100%" onclick="admLogin()">Masuk ke Dashboard</button>
+  </section>
+
+  <!-- DASHBOARD -->
+  <section id="dash" hidden>
+    <div class="adm-stats">
+      <div class="adm-stat"><b id="statCount">0</b><span>Foto Unggahan Admin</span></div>
+      <div class="adm-stat"><b>9</b><span>Foto Bawaan Situs</span></div>
+      <div class="adm-stat"><b>Publik</b><span>Terlihat Semua Pengunjung</span></div>
+    </div>
+
+    <div class="adm-card">
+      <h2>⬆ Unggah Foto Kegiatan</h2>
+      <label class="adm-lab" for="fTitle">Judul foto</label>
+      <input id="fTitle" class="adm-input" type="text" maxlength="60" placeholder="cth: Turnamen Internal Juni 2026">
+      <label class="adm-lab" for="fCap">Keterangan</label>
+      <input id="fCap" class="adm-input" type="text" maxlength="90" placeholder="cth: Final kategori U-12 — selamat untuk para juara!">
+      <label class="adm-lab">Pilih foto (bisa banyak sekaligus)</label>
+      <div id="drop" class="adm-drop">📸 Seret &amp; letakkan foto di sini<small>atau klik untuk memilih dari perangkat</small>
+        <input id="fFiles" type="file" accept="image/*" multiple hidden>
+      </div>
+      <div id="prevRow" class="adm-prevrow"></div>
+      <div class="adm-actions">
+        <button type="button" class="adm-btn adm-btn-primary" id="upBtn" onclick="admUpload()" disabled>⬆ Tambah ke Galeri</button>
+        <button type="button" class="adm-btn adm-btn-ghost" onclick="admLogout()">Keluar</button>
+      </div>
+      <div id="upMsg" class="adm-msg"></div>
+      <p class="adm-note">Foto otomatis diperkecil (maks. 1200px) agar ringan. Setiap unggahan langsung tampil di bar galeri situs untuk semua pengunjung. Kata sandi admin diatur lewat env <code>ADMIN_PASSWORD</code> di server.</p>
+    </div>
+
+    <div class="adm-card">
+      <h2>✏️ Ubah Tulisan Web</h2>
+      <p class="adm-note" style="margin:0 0 6px">Edit teks halaman utama di bawah ini, lalu klik <b>Simpan Semua Perubahan</b>. Perubahan langsung tampil di tab situs untuk semua pengunjung. Teks boleh memuat HTML sederhana seperti <code>&lt;b&gt;</code>, <code>&lt;em&gt;</code>, <code>&lt;span&gt;</code>, dan <code>&lt;br&gt;</code>. Tombol <b>↺ Kembalikan ke teks asli</b> mengembalikan teks ke bawaan situs.</p>
+      <div id="textFields"></div>
+      <div class="adm-actions">
+        <button type="button" class="adm-btn adm-btn-primary" id="saveTextsBtn" onclick="admSaveTexts()">💾 Simpan Semua Perubahan</button>
+      </div>
+      <div id="textsMsg" class="adm-msg"></div>
+    </div>
+
+    <div class="adm-card">
+      <h2>🖼 Foto Unggahan Admin</h2>
+      <div id="photoGrid" class="adm-grid"></div>
+      <div id="emptyMsg" class="adm-empty">Belum ada foto unggahan. Unggah foto kegiatan pertama Anda lewat formulir di atas, lalu foto akan muncul di sini dan di galeri situs.</div>
+      <p class="adm-note">9 foto bawaan situs (turnamen, kelas online, maskot Bang Tilin, dll.) adalah bagian dari tampilan situs dan tidak dikelola dari dashboard ini.</p>
+    </div>
+  </section>
+
+</main>
+
+<script>
+// ===== DASHBOARD ADMIN GALERI (tab khusus) =====
+let admPhotos=[];
+let admFiles=[];
+const fIn=document.getElementById('fFiles'), drop=document.getElementById('drop'),
+      prevRow=document.getElementById('prevRow'), upBtn=document.getElementById('upBtn');
+
+async function admMe(){
+  try{const r=await fetch('/api/admin/me'); const j=await r.json(); return !!j.admin;}
+  catch(e){return false;}
+}
+async function admInit(){
+  const on=await admMe();
+  document.getElementById('loginCard').hidden=on;
+  document.getElementById('dash').hidden=!on;
+  if(on){await admLoad(); await admLoadTextFields();}
+}
+async function admLogin(){
+  const inp=document.getElementById('pw'), err=document.getElementById('loginErr');
+  try{
+    const r=await fetch('/api/admin/login',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({password:inp.value})});
+    if(r.ok){
+      err.textContent='';
+      document.getElementById('loginCard').hidden=true;
+      document.getElementById('dash').hidden=false;
+      await admLoad();
+      await admLoadTextFields();
+    }else{err.textContent='Kata sandi salah. Coba lagi ya.'; inp.select();}
+  }catch(e){err.textContent='Tidak dapat terhubung ke server. Pastikan server.py sedang berjalan.';}
+}
+async function admLogout(){
+  try{await fetch('/api/admin/logout',{method:'POST'});}catch(e){}
+  location.reload();
+}
+function admNotify(){
+  try{new BroadcastChannel('nca_gallery').postMessage({type:'photos-changed'});}catch(e){}
+}
+async function admLoad(){
+  try{const r=await fetch('/api/photos'); admPhotos=r.ok?await r.json():[];}
+  catch(e){admPhotos=[];}
+  admRender();
+}
+function admEsc(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
+function admRender(){
+  const g=document.getElementById('photoGrid');
+  document.getElementById('statCount').textContent=admPhotos.length;
+  document.getElementById('emptyMsg').style.display=admPhotos.length?'none':'block';
+  g.innerHTML=admPhotos.map(ph=>
+    '<figure class="adm-photo">'
+    +'<img src="/uploads/'+ph.file+'" alt="'+admEsc(ph.title)+'">'
+    +'<figcaption><b>'+admEsc(ph.title)+'</b><small>'+admEsc(ph.cap||'')+'</small>'
+    +'<span class="adm-date">'+new Date(ph.ts).toLocaleDateString('id-ID',{day:'numeric',month:'short',year:'numeric'})+'</span></figcaption>'
+    +'<button type="button" class="adm-del" title="Hapus foto ini" onclick="admDelete(\''+ph.id+'\')">✕ Hapus</button>'
+    +'</figure>'
+  ).join('');
+}
+async function admDelete(id){
+  if(!confirm('Hapus foto ini dari galeri?'))return;
+  try{
+    const r=await fetch('/api/photos/'+encodeURIComponent(id),{method:'DELETE'});
+    if(r.status===401){admMsg('Sesi admin habis. Silakan login ulang.','err');return;}
+    if(!r.ok){admMsg('Gagal menghapus foto.','err');return;}
+  }catch(e){admMsg('Tidak dapat terhubung ke server.','err');return;}
+  await admLoad(); admNotify();
+  admMsg('Foto dihapus. Perubahan langsung tampil di tab situs.','ok');
+}
+function admMsg(t,cls){
+  const m=document.getElementById('upMsg');
+  m.textContent=t; m.className='adm-msg '+(cls||'');
+}
+// Pilih & pratinjau file (klik / seret-letakkan)
+drop.addEventListener('click',()=>fIn.click());
+fIn.addEventListener('change',()=>admAddFiles(fIn.files));
+['dragover','dragenter'].forEach(ev=>drop.addEventListener(ev,e=>{e.preventDefault();drop.classList.add('over');}));
+['dragleave','drop'].forEach(ev=>drop.addEventListener(ev,e=>{e.preventDefault();drop.classList.remove('over');}));
+drop.addEventListener('drop',e=>admAddFiles(e.dataTransfer.files));
+function admAddFiles(list){
+  const imgs=[...(list||[])].filter(f=>f.type.startsWith('image/'));
+  imgs.forEach(f=>admFiles.push(f));
+  admRenderPrev();
+}
+function admRenderPrev(){
+  upBtn.disabled=!admFiles.length;
+  prevRow.innerHTML=admFiles.map((f,i)=>
+    '<span class="adm-prev"><img src="'+URL.createObjectURL(f)+'" alt=""><button type="button" onclick="admRemoveFile('+i+')" title="Batalkan foto ini">✕</button></span>'
+  ).join('');
+}
+function admRemoveFile(i){admFiles.splice(i,1); admRenderPrev();}
+function admDownscale(file){
+  return new Promise((res,rej)=>{
+    const img=new Image(); const url=URL.createObjectURL(file);
+    img.onload=()=>{
+      const sc=Math.min(1,1200/img.width);
+      const c=document.createElement('canvas');
+      c.width=Math.max(1,Math.round(img.width*sc));
+      c.height=Math.max(1,Math.round(img.height*sc));
+      c.getContext('2d').drawImage(img,0,0,c.width,c.height);
+      URL.revokeObjectURL(url);
+      res(c.toDataURL('image/jpeg',.82));
+    };
+    img.onerror=rej; img.src=url;
+  });
+}
+async function admUpload(){
+  if(!admFiles.length){admMsg('Pilih foto terlebih dahulu.','err');return;}
+  const title=(document.getElementById('fTitle').value||'').trim()||'Kegiatan Akademi';
+  const cap=(document.getElementById('fCap').value||'').trim()||'Dokumentasi kegiatan murid Nakamura Chess Academy';
+  admMsg('Mengunggah '+admFiles.length+' foto...','ok');
+  upBtn.disabled=true;
+  let ok=0;
+  for(const f of admFiles){
+    try{
+      const src=await admDownscale(f);
+      const r=await fetch('/api/photos',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({title:title,cap:cap,src:src})});
+      if(r.ok)ok++;
+      else if(r.status===401){admMsg('Sesi admin habis. Silakan login ulang.','err'); upBtn.disabled=false; return;}
+    }catch(e){}
+  }
+  admFiles=[]; fIn.value=''; admRenderPrev();
+  document.getElementById('fTitle').value=''; document.getElementById('fCap').value='';
+  await admLoad(); admNotify();
+  admMsg(ok?'✓ '+ok+' foto berhasil ditambahkan. Foto langsung tampil di galeri situs (tab situs diperbarui otomatis).':'Gagal mengunggah. Coba lagi ya.', ok?'ok':'err');
+  upBtn.disabled=false;
+}
+
+// ===== UBAH TULISAN WEB (teks situs) =====
+const ADM_LABELS={
+  'hero-badge':'Badge hero','hero-title':'Judul utama hero','hero-lead':'Paragraf pembuka hero','btn-demo':'Tombol "Book Kelas Demo"','btn-levels':'Tombol "Lihat 12 Level"',
+  'levels-kicker':'Label kecil — Kurikulum','levels-title':'Judul — Kurikulum','levels-sub':'Keterangan — Kurikulum',
+  'why-kicker':'Label kecil — Kenapa Nakamura','why-title':'Judul — Kenapa Nakamura','why-sub':'Keterangan — Kenapa Nakamura',
+  'tourney-title':'Judul strip jadwal turnamen',
+  'wall-kicker':'Label kecil — Wall of Fame','wall-title':'Judul — Wall of Fame','wall-sub':'Keterangan — Wall of Fame',
+  'gal-kicker':'Label kecil — Galeri','gal-title':'Judul — Galeri','gal-sub':'Keterangan — Galeri',
+  'super-kicker':'Label kecil — Superpower','super-title':'Judul — Superpower',
+  'testi-kicker':'Label kecil — Testimoni','testi-title':'Judul — Testimoni','testi-sub':'Keterangan — Testimoni',
+  'harga-kicker':'Label kecil — Harga','harga-title':'Judul — Harga','harga-sub':'Keterangan — Harga',
+  'faq-kicker':'Label kecil — FAQ','faq-title':'Judul — FAQ',
+  'cta-badge':'Badge penutup (CTA)','cta-title':'Judul penutup (CTA)','cta-text':'Teks penutup (CTA)',
+  'footer-desc':'Deskripsi footer'
+};
+const ADM_GROUP_ORDER=[
+  ['hero','🏁 Hero (bagian atas)'],['levels','📚 Kurikulum Saint Louis'],['why','💡 Kenapa Nakamura'],['tourney','📅 Jadwal Turnamen'],['wall','🏆 Wall of Fame'],['gal','🖼 Galeri'],['super','🦸 Superpower'],['testi','💚 Testimoni Orang Tua'],['harga','🎒 Harga'],['faq','❓ FAQ'],['cta','🎉 Penutup / CTA'],['footer','🔻 Footer']
+];
+let admTextDefaults={};
+let admTextOverrides={};
+function admTextsNotify(){try{new BroadcastChannel('nca_gallery').postMessage({type:'texts-changed'});}catch(e){}}
+function admGroupOf(key){const p=key.split('-')[0];return p==='btn'?'hero':p;}
+async function admLoadTextFields(){
+  let defs={};
+  try{
+    const htmlTxt=await (await fetch('/')).text();
+    const doc=new DOMParser().parseFromString(htmlTxt,'text/html');
+    doc.querySelectorAll('[data-edit]').forEach(el=>{defs[el.dataset.edit]=el.innerHTML;});
+  }catch(e){}
+  admTextDefaults=defs;
+  try{const r=await fetch('/api/texts'); admTextOverrides=r.ok?await r.json():{};}catch(e){admTextOverrides={};}
+  const wrap=document.getElementById('textFields'); if(!wrap)return;
+  let out='';
+  ADM_GROUP_ORDER.forEach(function(pair){
+    const gname=pair[0], glabel=pair[1];
+    const keys=Object.keys(defs).filter(k=>admGroupOf(k)===gname);
+    if(!keys.length)return;
+    out+='<div class="adm-tgroup">'+glabel+'</div>';
+    keys.forEach(k=>{
+      const isOn=admTextOverrides[k]!=null&&admTextOverrides[k]!=='';
+      const val=isOn?admTextOverrides[k]:defs[k];
+      const rows=val.length>140?4:2;
+      out+='<div class="adm-tfield">'
+        +'<label class="adm-lab" for="tf_'+k+'">'+(ADM_LABELS[k]||k)+' <span class="adm-tbadge'+(isOn?'':' off')+'" id="tb_'+k+'">'+(isOn?'Diubah':'Asli')+'</span></label>'
+        +'<textarea id="tf_'+k+'" class="adm-tarea" rows="'+rows+'" data-key="'+k+'" oninput="admTextBadge(this)">'+admEsc(val)+'</textarea>'
+        +'<div class="adm-trow"><button type="button" class="adm-treset" onclick="admResetField(\''+k+'\')">↺ Kembalikan ke teks asli</button></div>'
+        +'</div>';
+    });
+  });
+  wrap.innerHTML=out;
+}
+function admTextBadge(ta){
+  const k=ta.dataset.key; const b=document.getElementById('tb_'+k); if(!b)return;
+  const changed=ta.value!==admTextDefaults[k];
+  b.textContent=changed?'Diubah':'Asli';
+  b.classList.toggle('off',!changed);
+}
+function admResetField(k){
+  const ta=document.getElementById('tf_'+k);
+  if(ta){ta.value=admTextDefaults[k]||''; admTextBadge(ta);}
+}
+function admTextsMsg(t,cls){
+  const m=document.getElementById('textsMsg');
+  if(m){m.textContent=t; m.className='adm-msg '+(cls||'');}
+}
+async function admSaveTexts(){
+  const obj={};
+  document.querySelectorAll('#textFields .adm-tarea').forEach(ta=>{
+    const k=ta.dataset.key;
+    obj[k]=(ta.value===admTextDefaults[k])?'':ta.value;
+  });
+  const btn=document.getElementById('saveTextsBtn'); btn.disabled=true;
+  admTextsMsg('Menyimpan...','ok');
+  try{
+    const r=await fetch('/api/texts',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({texts:obj})});
+    if(r.status===401){admTextsMsg('Sesi admin habis. Silakan login ulang.','err'); btn.disabled=false; return;}
+    if(!r.ok){admTextsMsg('Gagal menyimpan. Coba lagi ya.','err'); btn.disabled=false; return;}
+    const j=await r.json(); admTextOverrides=j.texts||{};
+    admTextsNotify();
+    admTextsMsg('✓ Perubahan disimpan. Teks langsung tampil di tab situs untuk semua pengunjung.','ok');
+  }catch(e){admTextsMsg('Tidak dapat terhubung ke server.','err');}
+  btn.disabled=false;
+}
+admInit();
+</script>
+</body>
+</html>
